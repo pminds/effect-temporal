@@ -20,7 +20,7 @@ Extend a shipped preset:
 ```jsonc
 // .oxlintrc.json
 {
-  "extends": ["./node_modules/@springbird/effect-temporal/oxlint-presets/recommended.json"]
+  "extends": ["./node_modules/@productminds/effect-temporal/oxlint-presets/recommended.json"]
 }
 ```
 
@@ -28,7 +28,7 @@ Or configure the rules directly:
 
 ```jsonc
 {
-  "jsPlugins": ["@springbird/effect-temporal/lint"],
+  "jsPlugins": ["@productminds/effect-temporal/lint"],
   "rules": {
     "effect-temporal/zero-arity-effect-promise": "error",
     "effect-temporal/no-module-level-mutable": "error",

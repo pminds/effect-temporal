@@ -1,6 +1,6 @@
 # Testing your app
 
-Three testing stories ship in `@springbird/effect-temporal/testing`, for three kinds of test:
+Three testing stories ship in `@productminds/effect-temporal/testing`, for three kinds of test:
 
 - **No engine at all** — `makeTestWorkflowOps`, an in-memory `WorkflowOps` runtime: the same handler that runs on Temporal runs in a plain unit test, driven directly.
 - **Temporal as a seam** — a typed in-memory fake of the Temporal client, for fast service tests that assert *what was started, signalled, terminated*.
@@ -14,8 +14,8 @@ A handler authored against [declared capabilities](/guide/declaring-capabilities
 
 ```ts
 import { Effect, Fiber } from "effect";
-import { handle } from "@springbird/effect-temporal/activities";
-import { handleWorkflow, makeTestWorkflowOps } from "@springbird/effect-temporal/testing";
+import { handle } from "@productminds/effect-temporal/activities";
+import { handleWorkflow, makeTestWorkflowOps } from "@productminds/effect-temporal/testing";
 import { Approval, Charge, orderHandler, Priority, SetAmount, Status } from "./definitions.js";
 
 const world = yield* makeTestWorkflowOps({
@@ -81,8 +81,8 @@ No sandbox, no server, no Temporal: this is the test for handler *logic* — bra
 `makeFakeTemporalClient` records every start, signal, and termination as typed data, answers results through the workflow's own wire codecs, and **dies loudly on any surface a test did not configure** — the "unstubbed methods fail fast" contract.
 
 ```ts
-import { makeFakeTemporalClient, simulateAlreadyStarted } from "@springbird/effect-temporal/testing";
-import { makeWorkflowClient } from "@springbird/effect-temporal/client";
+import { makeFakeTemporalClient, simulateAlreadyStarted } from "@productminds/effect-temporal/testing";
+import { makeWorkflowClient } from "@productminds/effect-temporal/client";
 
 const fake = makeFakeTemporalClient({
   workflows: [OrderFlow],                       // definitions it can answer results for
@@ -125,7 +125,7 @@ expect(fake.offersTo(Priority)).toEqual([{ workflowId, payload: { level: 3 } }])
 `startWorkflowTestHarness` boots a Temporal test server and hands back a typed harness. Framework-agnostic on purpose — wire it into your runner's lifecycle yourself:
 
 ```ts
-import { startWorkflowTestHarness, type WorkflowTestHarness } from "@springbird/effect-temporal/testing";
+import { startWorkflowTestHarness, type WorkflowTestHarness } from "@productminds/effect-temporal/testing";
 
 let harness: WorkflowTestHarness;
 beforeAll(async () => {
@@ -155,7 +155,7 @@ The harness client drives declarations directly, mirroring the in-memory world's
 When driving raw Temporal handles, assert on domain values — never on the encoded-exit wire shape:
 
 ```ts
-import { decodeWorkflowResult, encodeWorkflowPayload } from "@springbird/effect-temporal/testing";
+import { decodeWorkflowResult, encodeWorkflowPayload } from "@productminds/effect-temporal/testing";
 
 const wire = await handle.result();
 expect(decodeWorkflowResult(OrderFlow, wire)).toBe("reserved:s1x1");

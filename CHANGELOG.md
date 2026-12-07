@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0
+
+- Published as `@productminds/effect-temporal`, pminds' fork of `@springbird/effect-temporal`. Replace the import paths; the API is unchanged.
+- Effect 4.2: `effect` peer is `~4.2.0`.
+- Includes the fork's changes since upstream 0.6.1: Effect 4.1 and Temporal 1.21 support, typed activity cancellation preserved as interruption, and workflow ID reuse and conflict policies.
+
 ## 0.6.2-pminds.1
 
 - Treat cancelled typed activities as Effect interruption rather than defects.

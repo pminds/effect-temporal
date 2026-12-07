@@ -60,7 +60,7 @@ export default defineConfig({
     nav: [
       { text: "Guide", link: "/guide/getting-started", activeMatch: "/guide/" },
       { text: "Reference", link: "/reference/how-it-works", activeMatch: "/reference/" },
-      { text: "npm", link: "https://www.npmjs.com/package/@springbird/effect-temporal" },
+      { text: "npm", link: "https://www.npmjs.com/package/@productminds/effect-temporal" },
     ],
     sidebar: [
       {

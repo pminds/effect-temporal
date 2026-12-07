@@ -10,7 +10,7 @@ Register `effectWorkflowRunOperation(MyWorkflow)` in the Nexus service handler o
 
 ```ts
 import * as nexus from "nexus-rpc";
-import { effectWorkflowRunOperation } from "@springbird/effect-temporal/nexus";
+import { effectWorkflowRunOperation } from "@productminds/effect-temporal/nexus";
 
 export const provisioningHandler = nexus.serviceHandler(provisioningService, {
   // sync operations stay plain async functions
@@ -33,7 +33,7 @@ import { createNexusServiceClient } from "@temporalio/workflow";
 import {
   callNexusWorkflowOperation,
   type NexusOperationClient,
-} from "@springbird/effect-temporal/engine-sandbox";
+} from "@productminds/effect-temporal/engine-sandbox";
 
 const nexusClient = createNexusServiceClient({
   service: provisioningService,

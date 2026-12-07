@@ -9,7 +9,7 @@
  * ```ts
  * // workflows.ts — the bundle entry (Worker.create({ workflowsPath: ... }))
  * import * as Layer from "effect/Layer";
- * import { workflowBundle } from "@springbird/effect-temporal/bundle";
+ * import { workflowBundle } from "@productminds/effect-temporal/bundle";
  * import { OrderFlow, orderHandler } from "./definitions.js";
  *
  * export default workflowBundle(OrderFlow.toLayer(orderHandler));

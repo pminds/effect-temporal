@@ -40,8 +40,8 @@ importers:
         specifier: ^22.19.9
         version: 22.20.1
       effect:
-        specifier: 4.1.0
-        version: 4.1.0
+        specifier: 4.2.1
+        version: 4.2.1
       nexus-rpc:
         specifier: ^0.0.2
         version: 0.0.2
@@ -60,7 +60,7 @@ importers:
 
   examples/order-saga:
     dependencies:
-      '@springbird/effect-temporal':
+      '@productminds/effect-temporal':
         specifier: workspace:*
         version: link:../..
       '@temporalio/client':
@@ -76,8 +76,8 @@ importers:
         specifier: 1.21.1
         version: 1.21.1
       effect:
-        specifier: 4.1.0
-        version: 4.1.0
+        specifier: 4.2.1
+        version: 4.2.1
     devDependencies:
       '@types/node':
         specifier: ^22.19.9
@@ -91,7 +91,7 @@ importers:
 
   examples/subscription:
     dependencies:
-      '@springbird/effect-temporal':
+      '@productminds/effect-temporal':
         specifier: workspace:*
         version: link:../..
       '@temporalio/client':
@@ -107,8 +107,8 @@ importers:
         specifier: 1.21.1
         version: 1.21.1
       effect:
-        specifier: 4.1.0
-        version: 4.1.0
+        specifier: 4.2.1
+        version: 4.2.1
     devDependencies:
       '@types/node':
         specifier: ^22.19.9
@@ -1564,8 +1564,8 @@ packages:
   devlop@1.1.0:
     resolution: {integrity: sha512-RWmIqhcFf1lRYBvNmr7qTNuyCt/7/ns2jbpp1+PalgE/rDQcBT0fioSMUpJ93irlUhC5hrg4cYqe6U+0ImW0rA==}
 
-  effect@4.1.0:
-    resolution: {integrity: sha512-lGx2MJJyrXA8RZb2UpQ/0Nkb5Utaimby7oD92+18noBxLPE85IFOvptdzau8dvcxAOwfwHo9iqapbKeFzqQM/Q==}
+  effect@4.2.1:
+    resolution: {integrity: sha512-8iAVVp7ERkoZ/UnvdLryTMv84qJZTdcBHDJgKuPWsfZNrIvcE+otuWtFeEXvobvCmJqoJ++V18Va7ZjNbF2+xw==}
 
   electron-to-chromium@1.5.413:
     resolution: {integrity: sha512-F1XPKvt7HVfly5WND90ec16nFsdr4g5x/cVUP3EqjeyXynupabGDqpMa84wwvuYGDnldXLBz6DLXyZXWO9TPvw==}
@@ -3582,7 +3582,7 @@ snapshots:
     dependencies:
       dequal: 2.0.3
 
-  effect@4.1.0: {}
+  effect@4.2.1: {}
 
   electron-to-chromium@1.5.413: {}
 

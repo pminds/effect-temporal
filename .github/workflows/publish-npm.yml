@@ -1,0 +1,66 @@
+name: Stage npm release
+
+# A `v<version>` tag on main stages @productminds/effect-temporal on npm with
+# trusted publishing. A maintainer then approves it on npmjs.com with 2FA.
+# Adapted from pminds/effect-cloudflare-ai-gateway.
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-npm
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Stage npm package
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Check the tag, the version and main
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor HEAD origin/main
+          version="$(node -p 'require("./package.json").version')"
+          [[ "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || { echo "Only stable versions are released"; exit 1; }
+          [ "$GITHUB_REF_NAME" = "v$version" ] || { echo "Tag $GITHUB_REF_NAME does not match version $version"; exit 1; }
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run typecheck
+      - run: pnpm run lint
+      - run: pnpm run test
+      - run: pnpm run build
+      - run: pnpm pack --pack-destination "$RUNNER_TEMP/release"
+
+      - name: Stage the release with npm trusted publishing
+        run: |
+          pnpm dlx npm@11.21.0 stage publish "$RUNNER_TEMP"/release/*.tgz \
+            --registry=https://registry.npmjs.org --access public --tag latest
+
+      - name: Explain the approval
+        run: |
+          cat >> "$GITHUB_STEP_SUMMARY" <<SUMMARY
+          ## Maintainer approval required
+
+          $GITHUB_REF_NAME is staged on npm, not yet public. Review the staged
+          package on npmjs.com and approve it with 2FA to publish, or reject it.
+          SUMMARY

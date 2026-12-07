@@ -15,7 +15,7 @@ yield* wf.createSchedule({
 The standalone form returns the Temporal `ScheduleHandle` for administration (trigger, pause, delete):
 
 ```ts
-import { createWorkflowSchedule } from "@springbird/effect-temporal/engine-client";
+import { createWorkflowSchedule } from "@productminds/effect-temporal/engine-client";
 
 const handle = yield* createWorkflowSchedule({
   client,

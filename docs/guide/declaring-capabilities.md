@@ -4,7 +4,7 @@ Everything a workflow body uses — activities, approvals, mailboxes, updates, s
 
 ```ts
 import { Effect, Schema } from "effect";
-import { defineActivity, defineDeferred } from "@springbird/effect-temporal/definition";
+import { defineActivity, defineDeferred } from "@productminds/effect-temporal/definition";
 
 export const Charge = defineActivity("charge", {
   payload: { orderId: Schema.String },
@@ -27,7 +27,7 @@ One declaration is the whole contract: the workflow bundle calls it, the worker 
 
 ## The one seam: `WorkflowOps`
 
-Every in-handler operation requires exactly one service, `WorkflowOps` — the seam an engine implements (one operation per primitive kind). The handler itself imports **nothing engine-shaped**: no `engine-sandbox`, no `@temporalio/*`. The only sandbox-side import an application has is `workflowBundle`, in the bundle's entry file, from `@springbird/effect-temporal/bundle`.
+Every in-handler operation requires exactly one service, `WorkflowOps` — the seam an engine implements (one operation per primitive kind). The handler itself imports **nothing engine-shaped**: no `engine-sandbox`, no `@temporalio/*`. The only sandbox-side import an application has is `workflowBundle`, in the bundle's entry file, from `@productminds/effect-temporal/bundle`.
 
 - **On Temporal** — `workflowBundle` provides the Temporal `WorkflowOps` automatically: activity calls become real Temporal activities, `await`/`take` block on signals in history, `set` publishes to a query, `sleep` is a durable timer, `executeChild` is `startChild`, `continueAsNew` is continue-as-new, `version` records patch markers.
 - **In tests** — `makeTestWorkflowOps` (the [testing module](/guide/testing#the-in-memory-runtime)) provides an in-memory `WorkflowOps`, so the *same handler function* runs in a plain unit test with no engine, no sandbox, no server.

@@ -13,8 +13,8 @@
     "@temporalio/testing": "1.21.1",
     "@temporalio/worker": "1.21.1",
     "@temporalio/workflow": "1.21.1",
-    "effect": "4.1.0",
-    "@springbird/effect-temporal": "workspace:*"
+    "effect": "4.2.1",
+    "@productminds/effect-temporal": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^22.19.9",

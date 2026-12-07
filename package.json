@@ -1,6 +1,6 @@
 {
-  "name": "@springbird/effect-temporal",
-  "version": "0.6.2-pminds.2",
+  "name": "@productminds/effect-temporal",
+  "version": "0.7.0",
   "description": "Run `effect/workflow` programs (Workflow / Activity / DurableClock / DurableDeferred) on a Temporal engine, plus durable mailboxes, updates, queryable state, versioning, schedules, and Nexus operations.",
   "license": "MIT",
   "type": "module",
@@ -82,7 +82,7 @@
     "@temporalio/testing": "~1.21.1",
     "@temporalio/worker": "~1.21.1",
     "@temporalio/workflow": "~1.21.1",
-    "effect": "4.1.0"
+    "effect": "~4.2.0"
   },
   "peerDependenciesMeta": {
     "@temporalio/nexus": {
@@ -108,7 +108,7 @@
     "@temporalio/worker": "1.21.1",
     "@temporalio/workflow": "1.21.1",
     "@types/node": "^22.19.9",
-    "effect": "4.1.0",
+    "effect": "4.2.1",
     "nexus-rpc": "^0.0.2",
     "oxlint": "1.77.0",
     "typescript": "^5.9.0",

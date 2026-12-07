@@ -4,7 +4,7 @@ An update is request/response into a running workflow — Temporal updates with 
 
 ```ts
 // definitions
-import { defineUpdate } from "@springbird/effect-temporal/definition";
+import { defineUpdate } from "@productminds/effect-temporal/definition";
 
 export const SetLanguage = defineUpdate("set-language", {
   payload: Schema.Struct({ language: Schema.String }),
@@ -52,7 +52,7 @@ const previous = yield* wf.executeUpdate(SetLanguage, workflowId, { language: "f
 Without the service — the standalone form `WorkflowClient` delegates to:
 
 ```ts
-import { executeUpdate } from "@springbird/effect-temporal/engine-client";
+import { executeUpdate } from "@productminds/effect-temporal/engine-client";
 
 const previous = yield* executeUpdate(SetLanguage, {
   client,

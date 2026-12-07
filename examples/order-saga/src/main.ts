@@ -24,9 +24,9 @@ import {
   implementActivities,
   makeEffectWorkflowActivities,
   type ActivityRunner,
-} from "@springbird/effect-temporal/activities";
-import { layerWorkflowClient, WorkflowClient } from "@springbird/effect-temporal/client";
-import { layerTemporalClientEngine } from "@springbird/effect-temporal/engine-client";
+} from "@productminds/effect-temporal/activities";
+import { layerWorkflowClient, WorkflowClient } from "@productminds/effect-temporal/client";
+import { layerTemporalClientEngine } from "@productminds/effect-temporal/engine-client";
 import { Charge, ManagerApproval, OrderSaga, OrderStatus, Release, Reserve } from "./definitions.js";
 
 const workflowsPath = new URL("./workflows.ts", import.meta.url).pathname;

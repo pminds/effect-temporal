@@ -9,7 +9,7 @@ Versioning has two halves. **Logic** changes at a code site use `version`; **dat
 `version(site, names)` selects one of the named behaviors at a code site, backed by Temporal patch markers:
 
 ```ts
-import { version } from "@springbird/effect-temporal/definition";
+import { version } from "@productminds/effect-temporal/definition";
 
 const pricing = yield* version("pricing", ["v1", "v2"]);
 const result = pricing === "v2" ? yield* revisedPricing : yield* originalPricing;
@@ -30,7 +30,7 @@ Evolving a site is appending a name. Adopting `version` on an existing workflow 
 Branching by hand on the returned name is error-prone at exactly the site where determinism matters. `versioned` takes the behaviors themselves — one effect per name, keyed **oldest first**:
 
 ```ts
-import { versioned } from "@springbird/effect-temporal/definition";
+import { versioned } from "@productminds/effect-temporal/definition";
 
 const result = yield* versioned("pricing", {
   v1: originalPricing,
@@ -43,7 +43,7 @@ The **key order is the chain order**: the first key is the original, unguarded b
 ### The lifecycle of a name
 
 1. **Append** `"v3"`. Deploy. Fresh runs take v3; in-flight runs keep replaying their recorded name.
-2. **Retire** an old name only after every history carrying its marker has closed: remove it from the list and deploy `deprecateVersion(site, name)` (from `@springbird/effect-temporal/bundle` — it is Temporal-only, and belongs in the bundle, never in a handler) in its place for one release. Replaying a *removed* version's history fails loudly rather than silently running the wrong code. The raw primitives, `patched(id)` and `deprecatePatch(id)`, are exported from `bundle` too for one-off guards.
+2. **Retire** an old name only after every history carrying its marker has closed: remove it from the list and deploy `deprecateVersion(site, name)` (from `@productminds/effect-temporal/bundle` — it is Temporal-only, and belongs in the bundle, never in a handler) in its place for one release. Replaying a *removed* version's history fails loudly rather than silently running the wrong code. The raw primitives, `patched(id)` and `deprecatePatch(id)`, are exported from `bundle` too for one-off guards.
 
 ::: details Coming from `Versioning.match`
 The pre-0.4.0 `versioning` module's `match(site, [{ version, run }])` was the Temporal-only ancestor of `versioned` — same markers, same semantics. It was removed in 0.5.0; `versioned(site, { v1: run1, v2: run2 })` is the drop-in replacement (each `{ version, run }` case becomes a `version: run` key), and histories recorded under `match` replay through `versioned` unchanged — the marker ids are the same.
@@ -67,7 +67,7 @@ const pricingVersion = yield* version("pricing", ["v1", "v2"]);
 The data half: a declaration's schema can evolve — add or change fields — while old runs are in flight. Every boundary is schema-encoded JSON, and every decode happens deterministically on replay, so the whole problem reduces to: the **current schema must decode the wire old code wrote**. `evolved` makes that a declaration-level concern:
 
 ```ts
-import { evolved } from "@springbird/effect-temporal/definition";
+import { evolved } from "@productminds/effect-temporal/definition";
 
 // V1 shipped without `priority`; V2 adds it. In-flight runs hold V1 wire
 // in their histories (start events, activity results, buffered signals).

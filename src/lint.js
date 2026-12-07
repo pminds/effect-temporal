@@ -4,7 +4,7 @@
 // (sandbox) code, client code, or both.
 //
 //   // .oxlintrc.json
-//   { "jsPlugins": ["@springbird/effect-temporal/lint"],
+//   { "jsPlugins": ["@productminds/effect-temporal/lint"],
 //     "rules": { "effect-temporal/zero-arity-effect-promise": "error", ... } }
 
 const isSandboxSource = (source) =>

@@ -3,7 +3,7 @@
 Temporal caps a run's history; a workflow that loops forever — an entity, a poller, a batch cursor — must periodically **continue as new**: end the current run and atomically start a fresh one with the same workflow id and a reset history.
 
 ```ts
-import { continueAsNew } from "@springbird/effect-temporal/definition";
+import { continueAsNew } from "@productminds/effect-temporal/definition";
 
 const LoopDemoLive = LoopDemo.toLayer((payload) =>
   Effect.gen(function* () {

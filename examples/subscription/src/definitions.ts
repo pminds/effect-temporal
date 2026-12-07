@@ -11,7 +11,7 @@ import {
   defineMailbox,
   defineState,
   defineUpdate,
-} from "@springbird/effect-temporal/definition";
+} from "@productminds/effect-temporal/definition";
 
 /** One billing cycle's charge. */
 export const ChargeCard = defineActivity("chargeCard", {

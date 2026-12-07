@@ -4,7 +4,7 @@ A state cell makes workflow state observable from outside: the workflow publishe
 
 ```ts
 // definitions
-import { defineState } from "@springbird/effect-temporal/definition";
+import { defineState } from "@productminds/effect-temporal/definition";
 
 export const CurrentLanguage = defineState("current-language", {
   value: Schema.String,
@@ -30,7 +30,7 @@ const snapshot = yield* wf.readStateCell(CurrentLanguage, workflowId);
 // Option.some(typed value) otherwise — including after the run closed.
 ```
 
-Without the service, the standalone form is `readStateCell(CurrentLanguage, { client, workflowId })` from `@springbird/effect-temporal/engine-client`.
+Without the service, the standalone form is `readStateCell(CurrentLanguage, { client, workflowId })` from `@productminds/effect-temporal/engine-client`.
 
 ## Why snapshots, not query functions
 

@@ -7,7 +7,7 @@ Durable time and one-shot external completion, declared and used through the [de
 `sleep` is a Temporal timer: the workflow consumes no worker resources while it waits, and the wait survives worker restarts and deploys.
 
 ```ts
-import { sleep } from "@springbird/effect-temporal/definition";
+import { sleep } from "@productminds/effect-temporal/definition";
 
 yield* sleep({ name: "cooling-off", duration: "3 days" });
 ```
@@ -25,7 +25,7 @@ yield* sleep({ name: `deadline-${iteration}`, duration: "1 hour" });
 `sleepUntil` sleeps to a timestamp, and is a no-op when the moment is already past. The target is read against the engine's deterministic clock, so the delay is stable on replay.
 
 ```ts
-import { sleepUntil } from "@springbird/effect-temporal/definition";
+import { sleepUntil } from "@productminds/effect-temporal/definition";
 
 yield* sleepUntil({ name: "not-before", timestamp: payload.notBeforeISO });
 ```
@@ -46,7 +46,7 @@ A deferred is a one-shot typed completion an outside party resolves — the "wai
 
 ```ts
 // definitions
-import { defineDeferred } from "@springbird/effect-temporal/definition";
+import { defineDeferred } from "@productminds/effect-temporal/definition";
 
 export const ManagerApproval = defineDeferred("manager-approval", {
   success: Schema.String,
@@ -63,7 +63,7 @@ const wf = yield* WorkflowClient;
 yield* wf.completeDeferred(ManagerApproval, workflowId, Exit.succeed("uri"));
 ```
 
-Without the service, the standalone form is `completeDeferred(ManagerApproval, { client, workflowId, exit })` from `@springbird/effect-temporal/engine-client`. Both ride the same done-signal upstream `DurableDeferred.done` uses (which still works, addressed to `ManagerApproval.deferred` with a token) — the wire is identical.
+Without the service, the standalone form is `completeDeferred(ManagerApproval, { client, workflowId, exit })` from `@productminds/effect-temporal/engine-client`. Both ride the same done-signal upstream `DurableDeferred.done` uses (which still works, addressed to `ManagerApproval.deferred` with a token) — the wire is identical.
 
 Completing a deferred on a closed or unknown execution is a **no-op** — an approval landing after the workflow finished is a normal race, not an error.
 
@@ -77,7 +77,7 @@ const state = yield* wf.deferredState(ManagerApproval, workflowId);
 // Option.none() while pending or unknown; Option.some(typed exit) once completed
 ```
 
-Without the service, the standalone form is `deferredState(ManagerApproval, { client, workflowId })` from `@springbird/effect-temporal/engine-client`.
+Without the service, the standalone form is `deferredState(ManagerApproval, { client, workflowId })` from `@productminds/effect-temporal/engine-client`.
 
 ## Composing time with messages
 

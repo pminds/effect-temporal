@@ -16,20 +16,20 @@ The package is two layers:
 1. **An engine.** `effect/workflow` defines durable-workflow programs against an abstract `WorkflowEngine`; this package implements that engine over Temporal. Effect ships its own engine (`effect/cluster`, persisting to its own SQL tables) — this one is for codebases that already run Temporal and do not want a second durable-execution system.
 2. **An extension layer.** Durable capabilities [declared once](/guide/declaring-capabilities) with the `definition` module and called directly in handlers: `defineActivity` (typed activities), `defineDeferred` (one-shot approvals), `defineMailbox` (repeated inbound signals), `defineUpdate` (request/response with typed channels), `defineState` (queryable published state), `sleep`/`sleepUntil` (durable timers), `continueAsNew` (unbounded workflows), `executeChild` (child workflows), `version`/`versioned`/`evolved` (logic and schema evolution) — plus schedules and Nexus operations backed by these workflows.
 
-The library is one npm package, `@springbird/effect-temporal`, with tree-shakeable subpath modules:
+The library is one npm package, `@productminds/effect-temporal`, with tree-shakeable subpath modules:
 
 | Module | Runs in | What it is |
 | --- | --- | --- |
-| `@springbird/effect-temporal/definition` | everywhere | `define*` capability declarations, timers, `continueAsNew`, `executeChild`, `version`/`versioned`, `evolved`, the `WorkflowOps` seam — engine-free |
-| `@springbird/effect-temporal/bundle` | the workflow bundle's entry file | `workflowBundle` — hosts registrations behind the bundle's default export, provides the Temporal `WorkflowOps`; `deprecateVersion` for retiring version names |
-| `@springbird/effect-temporal/engine-sandbox` | the workflow bundle | engine-level escape hatches: raw activity proxies (`callRawActivity`), workflow → workflow offers, Nexus calls |
-| `@springbird/effect-temporal/engine-client` | ordinary Node | the client-side engine + standalone read/signal operations |
-| `@springbird/effect-temporal/client` | ordinary Node | `WorkflowClient` — the one client service |
-| `@springbird/effect-temporal/activities` | worker registration | activity implementation tables (`handle`, `implementActivities`) + the attach bridge |
-| `@springbird/effect-temporal/wire` | engine-level | the wire contract: codecs (`codecsFor`), signal/query names, failure types |
-| `@springbird/effect-temporal/nexus` | worker registration | workflow-backed Nexus operations |
-| `@springbird/effect-temporal/testing` | tests | the in-memory `WorkflowOps` runtime, a typed fake Temporal client, a live test harness |
-| `@springbird/effect-temporal/lint` | your lint config | oxlint/ESLint rules for the authoring footguns |
+| `@productminds/effect-temporal/definition` | everywhere | `define*` capability declarations, timers, `continueAsNew`, `executeChild`, `version`/`versioned`, `evolved`, the `WorkflowOps` seam — engine-free |
+| `@productminds/effect-temporal/bundle` | the workflow bundle's entry file | `workflowBundle` — hosts registrations behind the bundle's default export, provides the Temporal `WorkflowOps`; `deprecateVersion` for retiring version names |
+| `@productminds/effect-temporal/engine-sandbox` | the workflow bundle | engine-level escape hatches: raw activity proxies (`callRawActivity`), workflow → workflow offers, Nexus calls |
+| `@productminds/effect-temporal/engine-client` | ordinary Node | the client-side engine + standalone read/signal operations |
+| `@productminds/effect-temporal/client` | ordinary Node | `WorkflowClient` — the one client service |
+| `@productminds/effect-temporal/activities` | worker registration | activity implementation tables (`handle`, `implementActivities`) + the attach bridge |
+| `@productminds/effect-temporal/wire` | engine-level | the wire contract: codecs (`codecsFor`), signal/query names, failure types |
+| `@productminds/effect-temporal/nexus` | worker registration | workflow-backed Nexus operations |
+| `@productminds/effect-temporal/testing` | tests | the in-memory `WorkflowOps` runtime, a typed fake Temporal client, a live test harness |
+| `@productminds/effect-temporal/lint` | your lint config | oxlint/ESLint rules for the authoring footguns |
 
 ## Why Effect-native matters
 

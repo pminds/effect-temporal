@@ -1,10 +1,10 @@
 # Worker activity runner
 
-The optional `@springbird/effect-temporal/worker` entrypoint supplies application
+The optional `@productminds/effect-temporal/worker` entrypoint supplies application
 services, tracing, and Temporal cancellation to activity Effects:
 
 ```ts
-import { makeActivityRunner } from '@springbird/effect-temporal/worker'
+import { makeActivityRunner } from '@productminds/effect-temporal/worker'
 
 const runner = makeActivityRunner({
   context: await Effect.runPromise(runtime.contextEffect),

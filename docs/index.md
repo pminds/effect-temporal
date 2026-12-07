@@ -32,9 +32,9 @@ features:
 ```ts
 import { Effect, Exit, Schema } from "effect";
 import * as Workflow from "effect/workflow/Workflow";
-import { defineActivity, defineDeferred, sleep } from "@springbird/effect-temporal/definition";
-import { workflowBundle } from "@springbird/effect-temporal/bundle";
-import { WorkflowClient } from "@springbird/effect-temporal/client";
+import { defineActivity, defineDeferred, sleep } from "@productminds/effect-temporal/definition";
+import { workflowBundle } from "@productminds/effect-temporal/bundle";
+import { WorkflowClient } from "@productminds/effect-temporal/client";
 
 // 1. Declare once: shared by the workflow bundle, the worker, and every client.
 const OrderFlow = Workflow.make("orderFlow", {
@@ -71,5 +71,5 @@ const result = yield* wf.execute(OrderFlow, { orderId: "ord_123" });
 ```
 
 ```sh
-pnpm add @springbird/effect-temporal   # or npm / yarn / bun
+pnpm add @productminds/effect-temporal   # or npm / yarn / bun
 ```

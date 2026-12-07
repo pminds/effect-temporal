@@ -4,7 +4,7 @@ A mailbox is a durable inbound message queue for a workflow — the repeated-sig
 
 ```ts
 // definitions — shared by the workflow body and every offering side
-import { defineMailbox } from "@springbird/effect-temporal/definition";
+import { defineMailbox } from "@productminds/effect-temporal/definition";
 
 export const StateUpdates = defineMailbox("state-updates", {
   payload: Schema.Union([
@@ -51,7 +51,7 @@ yield* wf.offerMailbox(StateUpdates, workflowId, { op: "set", key: "a", value: 1
 From **another workflow** (workflow → workflow — an engine-level operation, Temporal-only):
 
 ```ts
-import { offerMailbox } from "@springbird/effect-temporal/engine-sandbox";
+import { offerMailbox } from "@productminds/effect-temporal/engine-sandbox";
 
 yield* offerMailbox(Reports, { workflowId: orchestratorId, payload: report });
 ```

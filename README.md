@@ -16,9 +16,9 @@ The same pages live in [docs/](docs/) (`pnpm docs:dev` to browse locally).
 ```ts
 import { Effect, Exit, Schema } from "effect";
 import * as Workflow from "effect/workflow/Workflow";
-import { defineActivity, defineDeferred, sleep } from "@springbird/effect-temporal/definition";
-import { workflowBundle } from "@springbird/effect-temporal/bundle";
-import { WorkflowClient } from "@springbird/effect-temporal/client";
+import { defineActivity, defineDeferred, sleep } from "@productminds/effect-temporal/definition";
+import { workflowBundle } from "@productminds/effect-temporal/bundle";
+import { WorkflowClient } from "@productminds/effect-temporal/client";
 
 // Declare once — shared by the workflow bundle, the worker, and every client.
 const OrderFlow = Workflow.make("orderFlow", {
@@ -58,7 +58,7 @@ const program = Effect.gen(function* () {
 ```
 
 ```sh
-pnpm add @springbird/effect-temporal   # or npm / yarn / bun
+pnpm add @productminds/effect-temporal   # or npm / yarn / bun
 ```
 
 ## Highlights
@@ -67,7 +67,7 @@ pnpm add @springbird/effect-temporal   # or npm / yarn / bun
   contract over Temporal, for codebases that already run Temporal and do not
   want a second durable-execution system (Effect's own `effect/cluster`
   engine persists to its own SQL tables).
-- **One package, tree-shakeable modules** — `@springbird/effect-temporal/definition`
+- **One package, tree-shakeable modules** — `@productminds/effect-temporal/definition`
   (declare capabilities once, engine-agnostic — activities, messages, state,
   timers, continue-as-new, children, versioning), `/bundle` (the one file the
   worker points at), `/engine-sandbox` (engine-level
@@ -112,7 +112,7 @@ pnpm add @springbird/effect-temporal   # or npm / yarn / bun
   `startWorkflowTestHarness` over Temporal's time-skipping test server for
   real workflow semantics.
 - **Lint the footguns** — an oxlint/ESLint plugin ships in the package
-  (`@springbird/effect-temporal/lint` + presets) for the authoring rules a linter can
+  (`@productminds/effect-temporal/lint` + presets) for the authoring rules a linter can
   see.
 - **Sample-backed** — every capability mirrors a
   [temporalio/samples-typescript](https://github.com/temporalio/samples-typescript)

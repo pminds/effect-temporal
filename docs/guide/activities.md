@@ -31,7 +31,7 @@ seam (see below) — it just isn't where I/O can live under Temporal.
 Declare once; the declaration is temporal-free and loads in the sandbox bundle, the worker, and clients alike.
 
 ```ts
-import { defineActivity } from "@springbird/effect-temporal/definition";
+import { defineActivity } from "@productminds/effect-temporal/definition";
 
 export const Reserve = defineActivity("reserve", {
   payload: { sku: Schema.String, quantity: Schema.Finite },
@@ -62,7 +62,7 @@ The line between the two failure kinds is the line between domain outcomes and i
 `implementActivities` binds declarations to Effect handlers over an `ActivityRunner` — the seam where your runtime, spans, and error reporting live. A declared activity *is* its `TypedActivity` (name plus schemas), so `handle` takes it directly:
 
 ```ts
-import { handle, implementActivities, type ActivityRunner } from "@springbird/effect-temporal/activities";
+import { handle, implementActivities, type ActivityRunner } from "@productminds/effect-temporal/activities";
 
 const runner: ActivityRunner<never> = {
   run: (_name, _payload, effect) => Effect.runPromiseExit(effect),
@@ -86,12 +86,12 @@ An `ActivityRunner` with a service requirement `R` lets handlers use your applic
 The declaration's decoded types are available as helpers from the definition module — for typing an implementation you write separately, or a service that takes a payload:
 
 ```ts
-import type { PayloadOf, SuccessOf, ErrorOf } from "@springbird/effect-temporal/definition";
+import type { PayloadOf, SuccessOf, ErrorOf } from "@productminds/effect-temporal/definition";
 
 const reserve = (payload: PayloadOf<typeof Reserve>): Effect.Effect<SuccessOf<typeof Reserve>, ErrorOf<typeof Reserve>> => ...
 ```
 
-`AnyTypedActivity` is the type-erased declaration for code generic over any activity; `codecsFor` (from `@springbird/effect-temporal/wire`) builds the three channel codecs from one, for worker-side or test-side code that speaks the wire.
+`AnyTypedActivity` is the type-erased declaration for code generic over any activity; `codecsFor` (from `@productminds/effect-temporal/wire`) builds the three channel codecs from one, for worker-side or test-side code that speaks the wire.
 
 ## Raw calls
 
@@ -99,7 +99,7 @@ const reserve = (payload: PayloadOf<typeof Reserve>): Effect.Effect<SuccessOf<ty
 
 ```ts
 import { proxyActivities } from "@temporalio/workflow";
-import { callRawActivity } from "@springbird/effect-temporal/engine-sandbox";
+import { callRawActivity } from "@productminds/effect-temporal/engine-sandbox";
 
 const acts = proxyActivities<{ charge(orderId: string): Promise<string> }>({
   startToCloseTimeout: "10 minutes",

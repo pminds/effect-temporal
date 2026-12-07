@@ -3,7 +3,7 @@
 Install the package:
 
 ```sh
-pnpm add @springbird/effect-temporal   # or npm / yarn / bun
+pnpm add @productminds/effect-temporal   # or npm / yarn / bun
 ```
 
 `effect`, `@temporalio/client`, and `@temporalio/workflow` are peer dependencies (modern package managers install them for you). You will also want `@temporalio/worker` to run a worker and `@temporalio/testing` for the test harness — both optional peers, used only where you use them.
@@ -14,9 +14,9 @@ This fork targets **Effect 4.1.0** and **Temporal SDK 1.21.1**. The `effect` pee
 
 A Temporal deployment has three kinds of process, and this package has a module for each:
 
-- the **workflow bundle** — deterministic code Temporal replays; its entry file uses `@springbird/effect-temporal/bundle`, its handlers only `@springbird/effect-temporal/definition`
-- the **worker** — runs the bundle and your activities; registers via `@springbird/effect-temporal/activities`
-- **clients** — ordinary Node processes that start and observe workflows; use `@springbird/effect-temporal/client`
+- the **workflow bundle** — deterministic code Temporal replays; its entry file uses `@productminds/effect-temporal/bundle`, its handlers only `@productminds/effect-temporal/definition`
+- the **worker** — runs the bundle and your activities; registers via `@productminds/effect-temporal/activities`
+- **clients** — ordinary Node processes that start and observe workflows; use `@productminds/effect-temporal/client`
 
 ## 1. Define a workflow
 
@@ -26,7 +26,7 @@ A definition is a tag, a payload schema, an idempotency key, and success/error s
 // definitions.ts — shared by the bundle and every client
 import { Schema } from "effect";
 import * as Workflow from "effect/workflow/Workflow";
-import { defineActivity } from "@springbird/effect-temporal/definition";
+import { defineActivity } from "@productminds/effect-temporal/definition";
 
 export const Reserve = defineActivity("reserve", {
   payload: { sku: Schema.String, quantity: Schema.Finite },
@@ -50,8 +50,8 @@ The body is an Effect that runs inside the Temporal workflow sandbox. Workflows 
 ```ts
 // workflows.ts — the workflow bundle (Temporal's workflowsPath points here)
 import { Effect } from "effect";
-import { workflowBundle } from "@springbird/effect-temporal/bundle";
-import { sleep } from "@springbird/effect-temporal/definition";
+import { workflowBundle } from "@productminds/effect-temporal/bundle";
+import { sleep } from "@productminds/effect-temporal/definition";
 import { OrderFlow, Reserve } from "./definitions.js";
 
 const OrderFlowLive = OrderFlow.toLayer((payload) =>
@@ -82,7 +82,7 @@ import {
   implementActivities,
   makeEffectWorkflowActivities,
   type ActivityRunner,
-} from "@springbird/effect-temporal/activities";
+} from "@productminds/effect-temporal/activities";
 import { Reserve } from "./definitions.js";
 
 // How your worker executes activity Effects — plug in your runtime,
@@ -114,7 +114,7 @@ await worker.run();
 // api.ts — any ordinary Node process
 import { Effect } from "effect";
 import { Client, Connection } from "@temporalio/client";
-import { layerWorkflowClient, WorkflowClient } from "@springbird/effect-temporal/client";
+import { layerWorkflowClient, WorkflowClient } from "@productminds/effect-temporal/client";
 import { OrderFlow } from "./definitions.js";
 
 const program = Effect.gen(function* () {

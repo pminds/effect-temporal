@@ -9,7 +9,7 @@ import {
   defineActivity,
   defineDeferred,
   defineState,
-} from "@springbird/effect-temporal/definition";
+} from "@productminds/effect-temporal/definition";
 
 /** Reserving inventory — the compensated step. */
 export const Reserve = defineActivity("reserve", {

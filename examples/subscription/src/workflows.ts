@@ -11,8 +11,8 @@
 import { Effect } from "effect";
 import * as Option from "effect/Option";
 import * as Exit from "effect/Exit";
-import { workflowBundle } from "@springbird/effect-temporal/bundle";
-import { continueAsNew, sleep } from "@springbird/effect-temporal/definition";
+import { workflowBundle } from "@productminds/effect-temporal/bundle";
+import { continueAsNew, sleep } from "@productminds/effect-temporal/definition";
 import {
   CancelRequests,
   ChargeCard,

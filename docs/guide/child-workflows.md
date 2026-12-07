@@ -3,7 +3,7 @@
 Starting one workflow from another's body starts a Temporal **child workflow**. Both must be shim workflows exported from the **same bundle** — a child's Temporal type resolves within the bundle that runs the parent.
 
 ```ts
-import { executeChild } from "@springbird/effect-temporal/definition";
+import { executeChild } from "@productminds/effect-temporal/definition";
 
 const ParentDemoLive = ParentDemo.toLayer((payload) =>
   Effect.gen(function* () {
